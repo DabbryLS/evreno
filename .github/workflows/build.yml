@@ -1,0 +1,16 @@
+name: FINAL_SUCCESS
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+    - uses: actions/checkout@v4
+    - uses: actions/setup-dotnet@v4
+      with: { dotnet-version: '9.0.x' }
+    - name: Install Dependencies
+      run: dotnet restore StreamOverlay.csproj
+    - name: Build and Publish
+      run: dotnet publish StreamOverlay.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -o ./publish
+    - name: Upload
+      uses: actions/upload-artifact@v4
+      with: { name: StreamOverlay-EXE, path: ./publish }
